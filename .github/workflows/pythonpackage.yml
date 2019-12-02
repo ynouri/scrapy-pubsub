@@ -68,7 +68,6 @@ jobs:
         run: |
           pip install twine setuptools wheel --upgrade
           python setup.py bdist_wheel
-<<<<<<< HEAD
 
       - name: Publish to PyPI
         if: github.event_name == 'push' && startsWith(github.event.ref, 'refs/tags')
@@ -79,9 +78,3 @@ jobs:
         env:
           TWINE_USERNAME: __token__
           TWINE_PASSWORD: ${{ secrets.pypi_all_projects }}
-=======
-          twine upload dist/*.whl
-        env:
-          TWINE_USERNAME: __token__
-          TWINE_PASSWORD: ${{ secrets.pypi_password }}
->>>>>>> Publish to PyPI
