@@ -71,4 +71,4 @@ jobs:
           twine upload dist/*.whl
         env:
           TWINE_USERNAME: __token__
-          TWINE_PASSWORD: ${{ secrets.pypi_password }}
+          TWINE_PASSWORD: ${{ secrets.pypi_all_projects }}
