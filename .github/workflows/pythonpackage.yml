@@ -63,7 +63,12 @@ jobs:
         run: tox -e py
 
       # Publish package
-      - name: Publish wheel to PyPI
+      - name: Build wheel
+        run: |
+          - pip install setuptools --upgrade
+          - python setup.py bdist_wheel
+
+      - name: Publish to PyPI
         if: github.event_name == 'push' && startsWith(github.event.ref, 'refs/tags')
         run: |
           pip install twine setuptools wheel --upgrade
